@@ -18,30 +18,32 @@ while True:
 
     if opcao == "1":        #CADASTRAR PRODUTOS NO SISTEMA
         while True:
-            codigo = input("\nCódigo do produto (ou sair): ").strip()
-            if codigo.lower() == "sair":
-                break
-
-            """ ADICIONAR UM TRATAMENTO DE ERRO QUANDO INSERIR UM CÓDIGO DECIMAL/INVÁLIDO """
-
-            codigo_existe = False
-            for p in produtos_registrados:
-                if p['codigo'] == codigo:
-                    codigo_existe = True
+            try:
+                codigo = int(input("\nCódigo do produto (ou sair): ").strip())
+                if codigo.lower() == "sair":
                     break
 
-            if codigo_existe:
-                print("Esse código já existe!")
-                continue
+                codigo_existe = False
+                for p in produtos_registrados:
+                    if p['codigo'] == codigo:
+                        codigo_existe = True
+                        break
+                if codigo_existe:
+                    print("Esse código já existe!")
+                    continue
+
+                nome = input("Nome do produto: ").strip().title()
+                preco = float(input("Preço (Ex.: 5.99): ").replace(",", "."))
+                produtos_registrados.append({"codigo": codigo, "nome": nome, "preco": preco})
+                
+                print("\n--- Produtos registrados ---")
+                for i in produtos_registrados:
+                    print(f"[{i['codigo']}] {i['nome']} - R${i['preco']:.2f}")
             
-            nome = input("Nome do produto: ").strip().title()
-            preco = float(input("Preço (Ex.: 5.99): ").replace(",", "."))
-            produtos_registrados.append({"codigo": codigo, "nome": nome, "preco": preco})
-
-            print("\n--- Produtos registrados ---")
-            for i in produtos_registrados:
-                print(f"[{i['codigo']}] {i['nome']} - R${i['preco']:.2f}")
-
+            except ValueError:
+                print("Insira um código válido!")
+            
+            
     elif opcao == "2":      #REGISTRAR COMPRA
         while True:
             if produtos_registrados == []:
