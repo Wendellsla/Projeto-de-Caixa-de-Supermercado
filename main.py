@@ -1,7 +1,7 @@
 import random
 
 produtos_registrados = []
-CARRINHO = []
+carrinho = []
 valor_total = 0
 
 while True:
@@ -10,8 +10,7 @@ while True:
     print("2. Registrar compra")
     print("3. Remover produto")
     print("4. Finalizar compra")
-
-    opcao = input("\nDigite a opção desejada: ")
+    opcao = input("\nDigite a opção desejada: ").strip().replace("0", "")
 
     if opcao == "1":        #CADASTRAR PRODUTOS NO SISTEMA
         while True:
@@ -20,10 +19,17 @@ while True:
                 break
 
             """ ADICIONAR UM TRATAMENTO DE ERRO QUANDO INSERIR UM CÓDIGO DECIMAL/INVÁLIDO """
+
+            if codigo == produtos_registrados['codigo']:
+                print("Esse código já existe!")
             
             nome = input("Nome do produto: ").strip().title()
             preco = float(input("Preço (Ex.: 5.99): ").replace(",", "."))
             produtos_registrados.append({"codigo": codigo, "nome": nome, "preco": preco})
+
+            #if codigo in produtos_registrados[0:['codigo']] == True:
+                #print("Esse código já existe!")
+                #pass
 
             print("\n--- Produtos registrados ---")
             for i in produtos_registrados:
@@ -31,6 +37,10 @@ while True:
 
     elif opcao == "2":      #REGISTRAR COMPRA
         while True:
+            if produtos_registrados == []:
+                print("\nRegistre produtos no sistema!")
+                break
+
             item_codigo = input("\nCódigo do produto (ou sair): ").strip()
             if item_codigo.lower() == "sair":
                 break
@@ -38,19 +48,19 @@ while True:
             for i in produtos_registrados:
                 if item_codigo == i['codigo']:
                     #qtd = float(input("Quantidade: "))
-                    #CARRINHO.append(f"{qtd}x - #{i['codigo']} | {i['nome']} - R${i['preco']:.2f}")
+                    #carrinho.append(f"{qtd}x - #{i['codigo']} | {i['nome']} - R${i['preco']:.2f}")
 
                     item_codigo, item_nome, item_preco = i['codigo'], i['nome'], i['preco']
                     item = f"#{i['codigo']} - {i['nome']} R${i['preco']:.2f}"
                     item_carrinho = {"codigo_registro": item_codigo, "registro_item": item, "preco_item": preco}
-                    CARRINHO.append(item_carrinho)
-                    #CARRINHO.append(item_carrinho['registro_item'])
+                    carrinho.append(item_carrinho)
+                    #carrinho.append(item_carrinho['registro_item'])
 
-                    #CARRINHO.append(f"#{item_codigo} - {item_nome} R${item_preco:.2f}")
+                    #carrinho.append(f"#{item_codigo} - {item_nome} R${item_preco:.2f}")
 
-                    valor_total += preco
-                    print("\n--- CARRINHO ---")
-                    for c in CARRINHO:
+                    valor_total += item_preco
+                    print("\n--- carrinho ---")
+                    for c in carrinho:
                         print(c['registro_item'])
                     break
 
@@ -60,46 +70,69 @@ while True:
 
     elif opcao == "3":      #REMOVER PRODUTOS DO CARRINHO
         while True:
+            if carrinho == []:
+                print("Carrinho Vazio!")
+                break
+
             print("\n--- REMOVER PRODUTO ---")
-            for c in CARRINHO:
+            for c in carrinho:
                 print(c['registro_item'])
 
             item_apagar = input("\nCódigo do produto (ou sair): ")
             if item_apagar.lower() == "sair":
                 break
 
-            for i in CARRINHO:
-                if item_apagar == i['codigo_registro']:
-                    CARRINHO.remove(i)
-                    valor_total -= i['preco_item']
+            else:
+                for i in carrinho:
+                    if item_apagar == i['codigo_registro']:
+                        carrinho.remove(i)
+                        valor_total -= i['preco_item']
+                        break
+                print("Digite um código válido!")
 
     elif opcao == "4":      #FINALIZAR COMPRA
+        print("--- FINALIZAR COMPRA ---")
+        for i in carrinho:
+            print(i['registro_item'])
+        if carrinho == []:
+            print("Carrinho Vazio!")
+        print(f"\nPreço Total: {valor_total:.2f}")
+
         while True:
-            print("--- FINALIZAR COMPRA ---")
-            for i in CARRINHO:
-                print(i['registro_item'])
-
-            print(f"\nPreço Total: {valor_total:.2f}")
-
-            print("\nFORMAS DE PEGAMENTO:")
+            if carrinho == []:
+                break
+            print("\nFORMAS DE PAGAMENTO:")
             print("1. Pix\n2. Crédito\n3. Débito\n4. SLA")
+
             forma_pagamento = input("Opção desejada: ")
             print("")
+            
             if forma_pagamento == "1":
-                print("Pix: CÓDIGO AQUI\n")
+                print(f"Pix: {random.randint(100000, 999999)}\n")
                 #GERAR CÓDIGO COM O RANDOM, OU OUTRO MÉTODO
+                carrinho.clear()
+                valor_total = 0
                 break
-            if forma_pagamento == "2":
-                print("Crédito: CÓDIGO AQUI\n")
+            
+            elif forma_pagamento == "2":
+                print(f"Crédito: {random.randint(100000, 999999)}\n")
                 #GERAR CÓDIGO COM O RANDOM, OU OUTRO MÉTODO
+                carrinho.clear()
+                valor_total = 0
                 break
-            if forma_pagamento == "3":
-                print("Débito: CÓDIGO AQUI\n")
+            
+            elif forma_pagamento == "3":
+                print(f"Débito: {random.randint(100000, 999999)}\n")
                 #GERAR CÓDIGO COM O RANDOM, OU OUTRO MÉTODO
+                carrinho.clear()
+                valor_total = 0
                 break
-            if forma_pagamento == "4":
-                print("SLA: CÓDIGO AQUI\n")
-                #GERAR CÓDIGO COM O RANDOM, OU OUTRO MÉTODO     
+            
+            elif forma_pagamento == "4":
+                print(f"SLA: {random.randint(100000, 999999)}\n")
+                #GERAR CÓDIGO COM O RANDOM, OU OUTRO MÉTODO  
+                carrinho.clear()
+                valor_total = 0   
                 break
 
             else:
