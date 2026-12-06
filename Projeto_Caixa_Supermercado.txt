@@ -1,0 +1,10 @@
+1. Cadastrar produto;
+2. Passar compra (digitar código e quantidade);
+3. Fechar venda e mostrar o total.
+
+- Banco de dados (SQL)
+- Interface gráfica (Tkinter) -> (CustomTkinter)
+
+
+produtos cadastrados precisam de: nome, preço, código
+compra: código de produto e quantidade
