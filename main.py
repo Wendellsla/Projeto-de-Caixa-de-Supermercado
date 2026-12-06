@@ -78,7 +78,7 @@ while True:
             for c in carrinho:
                 print(c['registro_item'])
 
-            item_apagar = input("\nCódigo do produto (ou sair): ")
+            item_apagar = input("\nCódigo do produto (ou sair): ").strip()
             if item_apagar.lower() == "sair":
                 break
 
@@ -104,7 +104,7 @@ while True:
             print("\nFORMAS DE PAGAMENTO:")
             print("1. Pix\n2. Crédito\n3. Débito\n4. SLA")
 
-            forma_pagamento = input("Opção desejada: ")
+            forma_pagamento = input("Opção desejada: ").strip()
             print("")
             
             if forma_pagamento == "1":
